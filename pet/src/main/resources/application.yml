@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: coding-pet
+  profiles:
+    default: web
+  freemarker:
+    charset: UTF-8
+    prefer-file-system-access: false
+
+pet:
+  username: "${PET_USERNAME:tashuotahennanguo}"
+  pet-name: "Java酱"
+  timezone: "Asia/Shanghai"
+  state-file-path: "${PET_STATE_FILE:./data/pet-state.json}"
+  svg-output-path: "${PET_SVG_DARK_OUTPUT:./assets/pet-dark.svg}"
+  light-svg-output-path: "${PET_SVG_LIGHT_OUTPUT:}"
+  readme-path: "${PET_README_PATH:}"
+  github-api-base-url: "https://api.github.com"
+  github-token: "${GITHUB_TOKEN:}"
+  feed:
+    actor: "${FEED_ACTOR:}"
+    item: "${FEED_ITEM:}"
+    issue-number: "${FEED_ISSUE_NUMBER:0}"

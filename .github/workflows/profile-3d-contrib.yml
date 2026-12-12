@@ -1,0 +1,36 @@
+name: GitHub Profile 3D Contrib
+
+on:
+  schedule:
+    - cron: '0 18 * * *' # 每天北京时间 02:00 自动刷新 3D 立体贡献地形图
+  workflow_dispatch:      # 支持随时手动触发
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-3d-contrib
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    name: generate-github-profile-3d-contrib
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: yoshi389111/github-profile-3d-contrib@latest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+
+      - name: Commit & Push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add profile-3d-contrib/
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(profile): update 3D contribution graph"
+            git pull --rebase
+            git push
+          fi

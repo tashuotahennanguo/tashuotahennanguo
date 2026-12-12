@@ -1,0 +1,5 @@
+<svg width="760" height="140" viewBox="0 0 760 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Contribution Graph Placeholder (Light)">
+  <rect x="1" y="1" width="758" height="138" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <text x="380" y="62" text-anchor="middle" fill="#0969da" font-size="15" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">3D Contribution Landscape · Pending First Sync</text>
+  <text x="380" y="88" text-anchor="middle" fill="#59636e" font-size="12" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, sans-serif">请在仓库 Actions 中运行一次「GitHub Profile 3D Contrib」工作流以生成实时 3D 地形图</text>
+</svg>

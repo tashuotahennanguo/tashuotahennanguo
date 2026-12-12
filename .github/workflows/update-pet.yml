@@ -1,0 +1,112 @@
+name: Update Coding Pet
+
+on:
+  schedule:
+    - cron: '0 */2 * * *' # 每 2 小时自动同步提交并结算宠物状态
+  issues:
+    types: [opened]       # 访客点击投喂按钮创建 Issue 时立即触发
+  workflow_dispatch:      # 支持随时手动触发
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: update-coding-pet
+  cancel-in-progress: false
+
+jobs:
+  update-pet:
+    runs-on: ubuntu-latest
+    if: >-
+      github.event_name != 'issues' ||
+      contains(github.event.issue.title, '[Feed]') ||
+      contains(github.event.issue.title, '[Coffee]') ||
+      contains(github.event.issue.title, '投喂') ||
+      contains(github.event.issue.title, '咖啡')
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'maven'
+          cache-dependency-path: pet/pom.xml
+
+      - name: Parse visitor feed intent
+        if: github.event_name == 'issues'
+        id: feed
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_ACTOR: ${{ github.event.issue.user.login }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          ITEM="snack"
+          if echo "$ISSUE_TITLE" | grep -Eiq 'coffee|咖啡|\[coffee\]'; then
+            ITEM="coffee"
+          fi
+          echo "actor=$ISSUE_ACTOR" >> "$GITHUB_OUTPUT"
+          echo "item=$ITEM" >> "$GITHUB_OUTPUT"
+          echo "issue_number=$ISSUE_NUMBER" >> "$GITHUB_OUTPUT"
+
+      - name: Build and run Coding Pet CLI
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PET_USERNAME: ${{ github.repository_owner }}
+          PET_STATE_FILE: ./data/pet-state.json
+          PET_SVG_DARK_OUTPUT: ./assets/pet-dark.svg
+          PET_SVG_LIGHT_OUTPUT: ./assets/pet-light.svg
+          PET_README_PATH: ./README.md
+          FEED_ACTOR: ${{ steps.feed.outputs.actor }}
+          FEED_ITEM: ${{ steps.feed.outputs.item }}
+          FEED_ISSUE_NUMBER: ${{ steps.feed.outputs.issue_number || '0' }}
+        run: |
+          mvn -f pet/pom.xml -B package -DskipTests
+          java -jar pet/target/coding-pet-0.0.1-SNAPSHOT.jar --spring.profiles.active=cli
+
+      - name: Commit updated pet assets and feed board
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add assets/pet-dark.svg assets/pet-light.svg data/pet-state.json README.md
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(pet): update coding pet state and SVG"
+            git pull --rebase
+            git push
+          fi
+
+      - name: Thank visitor and close feed issue
+        if: github.event_name == 'issues'
+        uses: actions/github-script@v7
+        env:
+          FEED_ITEM: ${{ steps.feed.outputs.item }}
+          FEED_ACTOR: ${{ steps.feed.outputs.actor }}
+        with:
+          script: |
+            const actor = process.env.FEED_ACTOR;
+            const isCoffee = process.env.FEED_ITEM === 'coffee';
+            const treat = isCoffee
+              ? '☕ 香浓手冲咖啡（健康值 +15，饱食度 +10，经验 +10）'
+              : '🍖 美味猫条零食（饱食度 +20，经验 +10）';
+            const body = [
+              `感谢 @${actor} 投喂的 ${treat}！`,
+              '',
+              '✨ **Java酱** 已经元气满满，你的名字也已登上主页的「🏆 最新投喂榜」！',
+              '',
+              `👉 [返回主页查看最新状态](https://github.com/${context.repo.owner})`
+            ].join('\n');
+
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: 'closed',
+              state_reason: 'completed'
+            });

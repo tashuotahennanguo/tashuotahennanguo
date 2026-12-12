@@ -1,0 +1,14 @@
+# Maven build outputs
+pet/target/
+target/
+
+# IDE & OS files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Temp files
+*.tmp
+*.log
