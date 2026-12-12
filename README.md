@@ -56,7 +56,7 @@
 <br/>
 
 <!-- FEEDERS:START -->
-<sub>🏆 <b>最新投喂榜</b>：虚位以待，点击上方按钮成为第一位投喂官吧 ✨</sub>
+<sub>🏆 <b>最新投喂榜</b>：<a href="https://github.com/tashuotahennanguo">@tashuotahennanguo</a> (🍖零食)</sub>
 <!-- FEEDERS:END -->
 
 <br/>
