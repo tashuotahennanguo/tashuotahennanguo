@@ -4,7 +4,7 @@
   "level" : 2,
   "exp" : 30,
   "nextLevelExp" : 200,
-  "hunger" : 100,
+  "hunger" : 90,
   "health" : 90,
   "status" : "HAPPY",
   "evolutionForm" : "EGG",
@@ -19,7 +19,7 @@
     "sql" : 4,
     "txt" : 4
   },
-  "lastSettledAt" : "2026-12-12T16:47:31.010821977Z",
+  "lastSettledAt" : "2026-12-13T04:47:31.010821977Z",
   "starvedSince" : null,
   "lastBubbleText" : "收到 @tashuotahennanguo 的零食，开心贴贴！",
   "recentCommitShas" : [ "57733f30fde05129b8d60b0a3b3a4ba9b95268e9", "9b5be4e7ee6c4f80a82356d73b97c7574638793a", "b621fb1e08bd5370ca47d90232eca82a520eee1a", "f0a83b14c63d2ef37087eb89c603cf9e207aff77", "5a86bb826e6bb02f7dde4e22a6e71718e045ff2c", "0119aa065d864debaa59fcb4c41cfa8223b020e0" ],
