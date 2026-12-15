@@ -181,8 +181,8 @@
   <!-- Hunger -->
   <text x="142" y="55" fill="#59636e" font-size="10.5" font-weight="600" class="font-sans">饱食度</text>
   <rect x="188" y="47.5" width="156" height="7.5" rx="3.75" fill="#eaeef2"/>
-    <rect x="188" y="47.5" width="125" height="7.5" rx="3.75" fill="#e16f24"/>
-  <text x="406" y="55" text-anchor="end" fill="#24292f" font-size="10" class="font-mono">80/100</text>
+    <rect x="188" y="47.5" width="117" height="7.5" rx="3.75" fill="#e16f24"/>
+  <text x="406" y="55" text-anchor="end" fill="#24292f" font-size="10" class="font-mono">75/100</text>
 
   <!-- Health -->
   <text x="142" y="72" fill="#59636e" font-size="10.5" font-weight="600" class="font-sans">健康值</text>
@@ -193,8 +193,8 @@
   <!-- Experience -->
   <text x="142" y="89" fill="#59636e" font-size="10.5" font-weight="600" class="font-sans">经验值</text>
   <rect x="188" y="81.5" width="156" height="7.5" rx="3.75" fill="#eaeef2"/>
-    <rect x="188" y="81.5" width="39" height="7.5" rx="3.75" fill="url(#expGrad)"/>
-  <text x="406" y="89" text-anchor="end" fill="#24292f" font-size="10" class="font-mono">50/200</text>
+    <rect x="188" y="81.5" width="55" height="7.5" rx="3.75" fill="url(#expGrad)"/>
+  <text x="406" y="89" text-anchor="end" fill="#24292f" font-size="10" class="font-mono">70/200</text>
 
   <!-- Right Bottom: Status Badge & Speech Bubble -->
   <rect x="142" y="97" width="96" height="19" rx="9.5" fill="#fff8c5" stroke="#d4a72c" stroke-width="1"/>
