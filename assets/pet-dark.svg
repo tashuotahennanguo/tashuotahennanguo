@@ -180,8 +180,8 @@
   <!-- Hunger -->
   <text x="142" y="55" fill="#8b949e" font-size="10.5" font-weight="600" class="font-sans">饱食度</text>
   <rect x="188" y="47.5" width="156" height="7.5" rx="3.75" fill="#21262d"/>
-    <rect x="188" y="47.5" width="94" height="7.5" rx="3.75" fill="#f0883e"/>
-  <text x="406" y="55" text-anchor="end" fill="#c9d1d9" font-size="10" class="font-mono">60/100</text>
+    <rect x="188" y="47.5" width="78" height="7.5" rx="3.75" fill="#d29922"/>
+  <text x="406" y="55" text-anchor="end" fill="#c9d1d9" font-size="10" class="font-mono">50/100</text>
 
   <!-- Health -->
   <text x="142" y="72" fill="#8b949e" font-size="10.5" font-weight="600" class="font-sans">健康值</text>
