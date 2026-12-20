@@ -1,11 +1,11 @@
-<svg width="420" height="160" viewBox="0 0 420 160" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Java酱 - Lv.2 饥肠辘辘">
+<svg width="420" height="160" viewBox="0 0 420 160" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Java酱 - Lv.2 离家出走">
   <defs>
     <linearGradient id="cardBg" x1="0" y1="0" x2="420" y2="160" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#ffffff"/>
       <stop offset="100%" stop-color="#f6f8fa"/>
     </linearGradient>
     <radialGradient id="stageGlow" cx="50%" cy="46%" r="55%">
-      <stop offset="0%" stop-color="#bc4c00" stop-opacity="0.22"/>
+      <stop offset="0%" stop-color="#59636e" stop-opacity="0.22"/>
       <stop offset="100%" stop-color="#eef3f9" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="expGrad" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -123,7 +123,7 @@
   <!-- Outer Card Shell -->
   <rect x="1" y="1" width="418" height="158" rx="14" fill="url(#cardBg)" stroke="#d0d7de" stroke-width="1.5"/>
   <rect x="2" y="2" width="416" height="156" rx="13" fill="url(#geekGrid)"/>
-  <rect x="18" y="1" width="384" height="2" rx="1" fill="#bc4c00" fill-opacity="0.75"/>
+  <rect x="18" y="1" width="384" height="2" rx="1" fill="#59636e" fill-opacity="0.75"/>
 
   <!-- Left Pet Stage -->
   <rect x="14" y="14" width="114" height="133" rx="10" fill="#eef3f9" stroke="#d0d7de" stroke-width="1"/>
@@ -138,27 +138,15 @@
   <ellipse cx="71" cy="124" rx="26" ry="5" fill="#8c959f" class="shadow-pulse"/>
 
   <!-- Pet Character (Base64 PNG Sprite or Pixel-Art Vector Fallback) -->
-  <g class="pet-droop">
-      <!-- Default Pixel Coding Egg -->
-        <rect x="48" y="47" width="46" height="56" rx="18" fill="#d0d7de" fill-opacity="0.55"/>
-      <rect x="59" y="42" width="24" height="6" rx="2" fill="#ffffff"/>
-      <rect x="53" y="48" width="36" height="8" rx="2" fill="#ffffff"/>
-      <rect x="49" y="56" width="44" height="28" rx="6" fill="#ffffff"/>
-      <rect x="53" y="84" width="36" height="12" rx="4" fill="#d0d7de"/>
-      <rect x="59" y="96" width="24" height="6" rx="3" fill="#afb8c1"/>
-      <!-- Code Accent Stripes -->
-      <rect x="53" y="50" width="8" height="6" rx="1" fill="#58a6ff" fill-opacity="0.75"/>
-      <rect x="82" y="82" width="7" height="6" rx="1" fill="#a371f7" fill-opacity="0.75"/>
-      <!-- Cute Face -->
-        <rect x="60" y="67" width="5" height="6" rx="1" fill="#24292f"/>
-        <rect x="77" y="67" width="5" height="6" rx="1" fill="#24292f"/>
-        <circle cx="71" cy="80" r="3" fill="none" stroke="#57606a" stroke-width="1.8"/>
-      <!-- Code Tag Emblem on Belly -->
-      <text x="71" y="92" text-anchor="middle" fill="#1f6feb" font-size="9" font-weight="700" class="font-mono">{ }</text>
+  <g class="pet-fade">
+      <!-- Runaway Ghostly Footprint & Suitcase -->
+      <rect x="55" y="54" width="32" height="44" rx="12" fill="none" stroke="#6e7681" stroke-width="2" stroke-dasharray="4 3"/>
+      <text x="71" y="81" text-anchor="middle" fill="#8b949e" font-size="18" font-weight="700" class="font-mono">?</text>
+      <rect x="85" y="90" width="18" height="14" rx="2" fill="#8b5a2b" stroke="#d29922" stroke-width="1.2"/>
+      <rect x="90" y="86" width="8" height="4" fill="none" stroke="#d29922" stroke-width="1.2"/>
   </g>
 
   <!-- Status Effect Overlays on Left Stage -->
-    <path d="M98 46 Q102 53 98 56 Q94 53 98 46 Z" fill="#58a6ff" class="status-pulse"/>
 
   <!-- Stage Footer Label -->
   <text x="71" y="140" text-anchor="middle" fill="#59636e" font-size="9" class="font-mono">CODING PET</text>
@@ -193,9 +181,9 @@
   <text x="406" y="89" text-anchor="end" fill="#24292f" font-size="10" class="font-mono">70/200</text>
 
   <!-- Right Bottom: Status Badge & Speech Bubble -->
-  <rect x="142" y="97" width="96" height="19" rx="9.5" fill="#fff1e5" stroke="#f0883e" stroke-width="1"/>
-  <circle cx="152" cy="106.5" r="3" fill="#bc4c00" class="status-pulse"/>
-  <text x="160" y="110" fill="#bc4c00" font-size="10" font-weight="600" class="font-sans">🍜 饥肠辘辘</text>
+  <rect x="142" y="97" width="96" height="19" rx="9.5" fill="#eaeef2" stroke="#afb8c1" stroke-width="1"/>
+  <circle cx="152" cy="106.5" r="3" fill="#59636e" class="status-pulse"/>
+  <text x="160" y="110" fill="#59636e" font-size="10" font-weight="600" class="font-sans">🧳 离家出走</text>
 
   <text x="406" y="110" text-anchor="end" fill="#59636e" font-size="9.5" class="font-mono">@tashuotahennanguo</text>
 
@@ -203,5 +191,5 @@
   <path d="M142 129 L136 134 L142 139 Z" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
   <rect x="142" y="121" width="264" height="26" rx="7" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
   <line x1="142" y1="130" x2="142" y2="138" stroke="#f6f8fa" stroke-width="2"/>
-  <text x="152" y="137.5" fill="#1f2328" font-size="10.5" class="font-sans">凌晨还在写代码，注意头发！</text>
+  <text x="152" y="137.5" fill="#1f2328" font-size="10.5" class="font-sans">太久没写代码，我去别人家找饭吃了</text>
 </svg>
